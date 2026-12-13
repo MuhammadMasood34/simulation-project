@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queueing Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="queue-core.js"></script>
+    <script defer src="index.js"></script>
+</head>
+<body>
+    <h1 class="heading">Queueing Simulation</h1>
+
+    <form id="simulation-form" class="simulation-form" novalidate>
+        <label for="queuing-model">Queueing model</label>
+        <select id="queuing-model">
+            <option value="">Select a model</option>
+            <option>M/M/1</option>
+            <option>M/M/C</option>
+            <option>M/G/1</option>
+            <option>M/G/C</option>
+            <option>G/G/1</option>
+            <option>G/G/C</option>
+        </select>
+        <label hidden>Number of servers
+            <input id="numServers" name="numServers" inputmode="numeric" value="2">
+        </label>
+        <label>Number of customers
+            <input id="numCustomers" name="numCustomers" inputmode="numeric" value="100">
+        </label>
+
+        <fieldset id="arrival-settings">
+            <legend>Arrivals</legend>
+            <label hidden>Distribution
+                <select id="distributionType">
+                    <option value="uniform">Uniform</option>
+                    <option value="gamma">Gamma</option>
+                    <option value="normal">Positive Normal</option>
+                </select>
+            </label>
+            <label><span></span><input id="mean-arrival" inputmode="decimal"></label>
+            <label hidden><span></span><input inputmode="decimal"></label>
+        </fieldset>
+
+        <fieldset id="service-settings">
+            <legend>Service</legend>
+            <label hidden>Distribution
+                <select id="serviceDistributionType">
+                    <option value="uniform">Uniform</option>
+                    <option value="gamma">Gamma</option>
+                    <option value="normal">Positive Normal</option>
+                </select>
+            </label>
+            <label><span></span><input id="service-mean" inputmode="decimal"></label>
+            <label hidden><span></span><input inputmode="decimal"></label>
+        </fieldset>
+
+        <p class="time-hint">Use the same time unit for arrivals and service.</p>
+        <button type="submit" id="calculate-btn" class="btn">Calculate</button>
+        <p id="simulation-message" role="status"></p>
+    </form>
+
+    <section id="simulation-results" hidden aria-label="Simulation results">
+        <div class="container-table">
+            <table id="simulation_table" class="sim-table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Interarrival Time</th>
+                        <th>Arrival Time</th>
+                        <th>Service Time</th>
+                        <th>Start Time</th>
+                        <th>Finish Time</th>
+                        <th>Turnaround Time</th>
+                        <th>Wait Time</th>
+                        <th>Response Time</th>
+                        <th>Server</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <section id="ganttChartContainer">
+            <h2>Service Timeline</h2>
+            <div id="gantt-charts"></div>
+        </section>
+
+        <section id="calculations">
+            <h2>Calculations</h2>
+            <ul id="server-utilization"></ul>
+            <dl>
+                <dt>Average Turnaround Time</dt><dd id="avg-turnaround"></dd>
+                <dt>Average Wait Time</dt><dd id="avg-wait"></dd>
+                <dt>Average Response Time</dt><dd id="avg-response"></dd>
+            </dl>
+        </section>
+
+        <section id="bargraph">
+            <h2>Arrival Times</h2>
+            <canvas id="arrivalChart" width="800" height="270" role="img" aria-label="Arrival time by customer"></canvas>
+            <h2>Wait Times</h2>
+            <div class="metric-bars" id="waitTimeBarGraph" role="img" aria-label="Wait time by customer"></div>
+            <h2>Response Times</h2>
+            <div class="metric-bars" id="responseTimeBarGraph" role="img" aria-label="Response time by customer"></div>
+            <h2>Turnaround Times</h2>
+            <div class="metric-bars" id="turnaroundTimeBarGraph" role="img" aria-label="Turnaround time by customer"></div>
+        </section>
+    </section>
+</body>
+</html>
