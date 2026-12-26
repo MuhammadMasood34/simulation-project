@@ -2,6 +2,8 @@
 
 This browser project demonstrates how customers arrive, wait, and receive service in a queue. It models situations such as a bank with multiple tellers or a shop with one checkout. Open [main.html](main.html) in a modern browser. The project runs locally without a build step or internet connection.
 
+The [C# Windows desktop version](csharp/README.md) includes a ready-to-run executable. The [BSCS 506 project report](Queueing%20Simulator%20Report.pdf) covers both workflows and includes the process flow diagram and C# source screenshots.
+
 ## Two ways to study a queue
 
 | Tool | What to enter | What you get |
